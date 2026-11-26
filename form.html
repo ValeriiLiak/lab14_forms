@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форма зворотного зв'язку</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="card">
+        <h1>Зворотний зв'язок</h1>
+        <form action="process.php" method="post" novalidate>
+            <label for="name">Ім'я</label>
+            <input type="text" id="name" name="name" placeholder="Ваше ім'я">
+
+            <label for="email">Email</label>
+            <input type="text" id="email" name="email" placeholder="example@mail.com">
+
+            <button type="submit">Надіслати</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+    "name": "lyakhovych/lab14-forms",
+    "description": "Lab 14. PHP forms",
+    "type": "project",
+    "authors": [
+        {
+            "name": "Valerii Liakhovych"
+        }
+    ],
+    "require": {}
+}
