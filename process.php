@@ -1,25 +1,27 @@
 <?php
 declare(strict_types=1);
 
+require __DIR__ . '/vendor/autoload.php';
+
+use Respect\Validation\Validator as v;
+
 $errors = [];
 $name = '';
 $email = '';
 $isPost = $_SERVER['REQUEST_METHOD'] === 'POST';
 
 if ($isPost) {
-    // Отримання даних; якщо ключа немає – порожній рядок
     $name  = trim($_POST['name'] ?? '');
     $email = trim($_POST['email'] ?? '');
 
-    // Валідація імені
-    if ($name === '') {
+    // Валідація за допомогою бібліотеки Respect\Validation
+    if (!v::stringType()->notEmpty()->validate($name)) {
         $errors[] = "Поле «Ім'я» не може бути порожнім.";
     }
 
-    // Валідація email
-    if ($email === '') {
+    if (!v::stringType()->notEmpty()->validate($email)) {
         $errors[] = "Поле «Email» не може бути порожнім.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    } elseif (!v::email()->validate($email)) {
         $errors[] = "Email має некоректний формат.";
     }
 }
@@ -28,7 +30,7 @@ if ($isPost) {
 <html lang="uk">
 <head>
     <meta charset="UTF-8">
-    <title>Результат обробки форми</title>
+    <title>Результат обробки форми (Respect\Validation)</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>

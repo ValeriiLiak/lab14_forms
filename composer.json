@@ -7,5 +7,7 @@
             "name": "Valerii Liakhovych"
         }
     ],
-    "require": {}
+    "require": {
+        "respect/validation": "^2.5"
+    }
 }
